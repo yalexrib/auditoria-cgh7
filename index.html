@@ -505,18 +505,6 @@ a { color: var(--color-link, var(--color-primary)); }</style>
     <div class="nc-block" id="ncblock">
       <label>Tipo de Não Conformidade</label>
       <select id="tipoNC"></select>
-
-      <label>Descrição do Problema</label>
-      <textarea id="descProblema" placeholder="O que foi encontrado"></textarea>
-
-      <label>Responsável</label>
-      <select id="responsavel"></select>
-
-      <label>Ação Corretiva</label>
-      <textarea id="acao" placeholder="Ação tomada / recomendada"></textarea>
-
-      <label>Status</label>
-      <select id="status"></select>
     </div>
 
     <!-- FOTOS DE EVIDÊNCIA -->
@@ -556,7 +544,7 @@ a { color: var(--color-link, var(--color-primary)); }</style>
 
 <script>
 /* ===== Colunas exatas da aba Auditoria (SEM Evidência) ===== */
-const COLS = ["Data da Auditoria","Hora","Turno","TBR","Sellers","Origem","Nº ONU","Avião","Estiqueta Risco Presente","Et. Obrigatoria","Embalagem","1P ou 3P","Conformidade (Conforme/Não Conforme)","Tipo de Não Conformidade","Descrição do Problema","Responsável (Seller/FC/Transporte)","Ação Corretiva","Status (Aberto/Em andamento/Fechado)"];
+const COLS = ["Data da Auditoria","Hora","Turno","TBR","Sellers","Origem","Nº ONU","Avião","Estiqueta Risco Presente","Et. Obrigatoria","Embalagem","1P ou 3P","Conformidade (Conforme/Não Conforme)","Tipo de Não Conformidade"];
 
 const OPT = {
   turno:["T1 - AM","T1 - PM","T3"],
@@ -582,7 +570,7 @@ function fillDatalist(id, arr){
 }
 fill('f_turno',OPT.turno,true);
 fill('onu',OPT.onu,true); fill('embalagem',OPT.embalagem,true);
-fill('tipoNC',OPT.tipoNC,true); fill('responsavel',OPT.responsavel,true); fill('status',OPT.status,true);
+fill('tipoNC',OPT.tipoNC,true);
 fillDatalist('dl_sellers',OPT.sellers); fillDatalist('dl_origem',OPT.origem);
 
 /* data de hoje por padrão */
@@ -647,7 +635,7 @@ document.querySelectorAll('[data-seg]').forEach(wrap=>{
 });
 
 /* ===== Estado / localStorage ===== */
-const LS='auditoria_cgh7_v6';
+const LS='auditoria_cgh7_v7';
 let recs=[]; try{recs=JSON.parse(localStorage.getItem(LS))||[]}catch(e){recs=[]}
 
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
@@ -707,10 +695,6 @@ function salvar(){
   rec['1P ou 3P']=seg.p1p3||'';
   rec['Conformidade (Conforme/Não Conforme)']=seg.conf;
   rec['Tipo de Não Conformidade']=nc?$('tipoNC').value:'';
-  rec['Descrição do Problema']=nc?$('descProblema').value.trim():'';
-  rec['Responsável (Seller/FC/Transporte)']=nc?$('responsavel').value:'';
-  rec['Ação Corretiva']=nc?$('acao').value.trim():'';
-  rec['Status (Aberto/Em andamento/Fechado)']=nc?$('status').value:'';
   // fotos ficam fora das COLS — guardadas em _fotos e _dataISO para nomear os arquivos
   rec._fotos=[fotosAtuais.foto1,fotosAtuais.foto2,fotosAtuais.foto3];
   rec._dataISO=$('f_data').value;
@@ -721,8 +705,8 @@ function salvar(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function limparItem(){
-  ['tbr','sellers','origem','descProblema','acao'].forEach(id=>$(id).value='');
-  ['onu','embalagem','tipoNC','responsavel','status'].forEach(id=>$(id).selectedIndex=0);
+  ['tbr','sellers','origem'].forEach(id=>$(id).value='');
+  ['onu','embalagem','tipoNC'].forEach(id=>$(id).selectedIndex=0);
   document.querySelectorAll('[data-seg] button').forEach(b=>b.classList.remove('on'));
   Object.keys(seg).forEach(k=>seg[k]=null);
   $('ncblock').classList.remove('show');
