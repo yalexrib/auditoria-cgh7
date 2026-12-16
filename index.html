@@ -2,230 +2,199 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#232f3e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Auditoria DG · CGH7</title>
 <style>
-  :root{--az-dark:#232f3e;--az-orange:#ff9900;--bg:#f4f5f7;--card:#fff;--line:#e3e6eb;--txt:#1b2733;--muted:#6b7684;--ok:#1a7f4b;--nc:#c0392b;}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-  body{padding-bottom:90px;}
-  header{position:sticky;top:0;z-index:50;background:var(--az-dark);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
-  header h1{font-size:16px;margin:0;}
-  header .count{background:var(--az-orange);color:#232f3e;font-weight:700;border-radius:20px;padding:3px 12px;font-size:13px;}
-  .wrap{max-width:560px;margin:0 auto;padding:14px;}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;}
-  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:0 0 10px;}
-  .fixbar{background:linear-gradient(135deg,#2b3a4e,#232f3e);color:#fff;border:none;}
-  .fixbar h2{color:var(--az-orange);} .fixbar label{color:#cfd6df;}
-  label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px;}
-  input,select{width:100%;padding:13px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);appearance:none;outline:none;}
-  input:focus,select:focus{border-color:var(--az-orange);}
-  .seg{display:flex;gap:8px;}
-  .seg button{flex:1;padding:13px 4px;font-size:15px;font-weight:600;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);}
-  .seg button.on{background:var(--az-dark);border-color:var(--az-dark);color:#fff;}
+  :root{--dk:#232f3e;--or:#ff9900;--bg:#f4f5f7;--line:#d9dde3;--txt:#1b2733;--mut:#6b7684;--ok:#1a7f4b;--nc:#c0392b;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Roboto,sans-serif;font-size:14px;overflow:hidden;}
+  header{height:44px;background:var(--dk);color:#fff;display:flex;align-items:center;gap:18px;padding:0 16px;}
+  header h1{font-size:16px;margin:0;white-space:nowrap;}
+  header .fix{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfd6df;}
+  header input,header select{padding:5px 8px;font-size:13px;border-radius:6px;border:none;}
+  header .count{margin-left:auto;background:var(--or);color:var(--dk);font-weight:700;border-radius:20px;padding:3px 12px;font-size:13px;white-space:nowrap;}
+  main{display:grid;grid-template-columns:1fr 330px;gap:12px;padding:12px;height:calc(100% - 44px);}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:hidden;}
+  .form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;align-content:start;}
+  .f label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px;}
+  .f input,.f select{width:100%;padding:8px 10px;font-size:14px;border:1.5px solid var(--line);border-radius:7px;background:#fff;outline:none;}
+  .f input:focus,.f select:focus{border-color:var(--or);}
+  .tbr input{font-size:18px;font-weight:700;letter-spacing:.5px;}
+  .span2{grid-column:span 2;} .span3{grid-column:span 3;}
+  .seg{display:flex;gap:6px;}
+  .seg button{flex:1;padding:8px 4px;font-size:14px;font-weight:600;border:1.5px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;}
+  .seg button.on{background:var(--dk);border-color:var(--dk);color:#fff;}
   .seg button.sim.on{background:var(--ok);border-color:var(--ok);}
   .seg button.nao.on{background:var(--nc);border-color:var(--nc);}
-  .nc-block{display:none;border-top:2px dashed var(--line);margin-top:12px;} .nc-block.show{display:block;}
-  .scanrow{display:flex;gap:8px;} .scanrow input{flex:1;}
-  .scanbtn{width:54px;border:none;background:var(--az-dark);color:#fff;border-radius:10px;font-size:22px;}
-  #reader{margin-top:10px;border-radius:12px;overflow:hidden;display:none;border:2px solid var(--az-orange);} #reader.show{display:block;}
-  .scanclose{display:none;width:100%;margin-top:8px;padding:10px;background:#fff;border:1.5px solid var(--nc);color:var(--nc);border-radius:10px;font-weight:700;} .scanclose.show{display:block;}
-  .fotos{display:flex;gap:8px;}
-  .foto{flex:1;}
-  .foto label{display:flex;flex-direction:column;align-items:center;justify-content:center;height:84px;border:2px dashed var(--line);border-radius:10px;margin:0;font-size:11px;color:var(--muted);background:#fafbfc;overflow:hidden;}
-  .foto label.filled{border:2px solid var(--ok);padding:0;}
-  .foto img{width:100%;height:100%;object-fit:cover;}
-  .foto input{display:none;}
-  .hint{font-size:11px;color:var(--muted);margin-top:6px;}
-  .recs{padding:0 14px;max-width:560px;margin:0 auto;}
-  .rec{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.4;}
+  .conf button{padding:11px 4px;font-size:15px;}
+  #ncwrap{visibility:hidden;} #ncwrap.show{visibility:visible;}
+  .acoes{grid-column:span 3;display:flex;gap:10px;margin-top:4px;}
+  .acoes button{padding:12px;font-size:15px;font-weight:700;border:none;border-radius:8px;cursor:pointer;}
+  #btnSalvar{flex:3;background:var(--or);color:var(--dk);}
+  #btnLimpar{flex:1;background:var(--dk);color:#fff;}
+  .dica{grid-column:span 3;font-size:11px;color:var(--mut);}
+  .lista{display:flex;flex-direction:column;}
+  .lista h2{font-size:12px;text-transform:uppercase;color:var(--mut);margin:0 0 8px;}
+  #recs{flex:1;overflow-y:auto;}
+  .rec{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:7px;padding:6px 9px;margin-bottom:6px;font-size:12px;line-height:1.35;}
   .rec.nc{border-left-color:var(--nc);}
-  .tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:#e6f4ec;color:var(--ok);}
-  .rec.nc .tag{background:#fdeaea;color:var(--nc);}
-  .tools{display:flex;gap:10px;padding:0 14px 14px;max-width:560px;margin:0 auto;flex-wrap:wrap;}
-  .tools button{flex:1 1 45%;padding:12px;font-size:14px;font-weight:600;border-radius:10px;border:1.5px solid var(--line);background:#fff;}
-  .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#232f3e;color:#fff;padding:12px 20px;border-radius:30px;font-size:14px;font-weight:600;z-index:200;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center;}
+  .rec b{font-size:13px;}
+  .empty{color:var(--mut);font-size:12px;text-align:center;padding:16px;}
+  .tools{display:flex;gap:6px;margin-top:8px;}
+  .tools button{flex:1;padding:8px;font-size:12px;font-weight:600;border:1.5px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;}
+  .toast{position:fixed;bottom:20px;left:40%;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 18px;border-radius:24px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;}
   .toast.show{opacity:1;}
-  .empty{text-align:center;color:var(--muted);font-size:13px;padding:20px;}
-  .req{color:var(--nc);} .opt{color:var(--muted);font-weight:400;font-size:11px;}
-  .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:10px;z-index:60;}
-  .bar button{flex:1;padding:15px;font-size:16px;font-weight:700;border:none;border-radius:12px;}
+  .req{color:var(--nc);}
 </style>
 </head>
 <body>
-<header><h1>🔎 Auditoria DG · CGH7 <span style="font-size:10px;opacity:.7">v4</span></h1><span class="count" id="count">0</span></header>
+<header>
+  <h1>🔎 Auditoria DG · CGH7 <span style="font-size:10px;opacity:.7">v6</span></h1>
+  <div class="fix">Data <input type="date" id="f_data"></div>
+  <div class="fix">Turno <select id="f_turno"></select></div>
+  <span class="count" id="count">0 registros</span>
+</header>
 
-<div class="wrap">
-  <div class="card fixbar">
-    <h2>📌 Fixos do turno</h2>
-    <label>Data da Auditoria</label><input type="date" id="f_data">
-    <label>Turno</label><select id="f_turno"></select>
+<main>
+  <div class="card form">
+    <div class="f tbr span2"><label>TBR <span class="req">*</span> (bipe ou digite)</label><input id="tbr" placeholder="TBR484749866" autocomplete="off" autofocus></div>
+    <div class="f"><label>Nº ONU</label><select id="onu"></select></div>
+
+    <div class="f"><label>Seller</label><input id="sellers" list="dl_sellers" autocomplete="off"><datalist id="dl_sellers"></datalist></div>
+    <div class="f"><label>Origem (Site Code)</label><input id="origem" list="dl_origem" autocomplete="off" style="text-transform:uppercase"><datalist id="dl_origem"></datalist></div>
+    <div class="f"><label>Embalagem</label><select id="embalagem"></select></div>
+
+    <div class="f"><label>Avião (Air symbol)?</label><div class="seg" data-seg="aviao"><button class="sim" data-v="Sim">Sim</button><button class="nao" data-v="Não">Não</button></div></div>
+    <div class="f"><label>Etiqueta de Risco Presente?</label><div class="seg" data-seg="etPres"><button class="sim" data-v="Sim">Sim</button><button class="nao" data-v="Não">Não</button></div></div>
+    <div class="f"><label>Etiqueta Obrigatória?</label><div class="seg" data-seg="etObr"><button class="sim" data-v="Sim">Sim</button><button class="nao" data-v="Não">Não</button></div></div>
+
+    <div class="f"><label>1P ou 3P?</label><div class="seg" data-seg="p1p3"><button data-v="1P (702)">1P (702)</button><button data-v="3P (701)">3P (701)</button></div></div>
+    <div class="f span2"><label>Conformidade <span class="req">*</span></label><div class="seg conf" data-seg="conf"><button class="sim" data-v="Conforme">✓ Conforme</button><button class="nao" data-v="Não Conforme">✕ Não Conforme</button></div></div>
+
+    <div class="f span3" id="ncwrap"><label>Tipo de Não Conformidade</label><select id="tipoNC"></select></div>
+
+    <div class="acoes"><button id="btnLimpar">Limpar</button><button id="btnSalvar">✓ Salvar registro (Ctrl+Enter)</button></div>
+    <div class="dica">Ao salvar, o registro é baixado na hora para a pasta <b>Downloads</b> como <b>registro_…csv</b>. No fim do turno, use o botão Importar turno da planilha.</div>
   </div>
 
-  <div class="card">
-    <h2>➕ Novo registro</h2>
-    <label>TBR <span class="req">*</span> <span class="opt">(bipe ou digite)</span></label>
-    <div class="scanrow"><input type="text" id="tbr" placeholder="TBR484749866" autocomplete="off"><button type="button" class="scanbtn" id="btnScan">📷</button></div>
-    <div id="reader"></div><button type="button" class="scanclose" id="scanClose">✕ Fechar câmera</button>
-
-    <label>Seller</label><input type="text" id="sellers" list="dl_sellers" autocomplete="off"><datalist id="dl_sellers"></datalist>
-    <label>Origem (Site Code)</label><input type="text" id="origem" list="dl_origem" autocomplete="off" style="text-transform:uppercase"><datalist id="dl_origem"></datalist>
-    <label>Nº ONU</label><select id="onu"></select>
-    <label>Avião (Air symbol)?</label><div class="seg" data-seg="aviao"><button type="button" class="sim" data-v="Sim">Sim</button><button type="button" class="nao" data-v="Não">Não</button></div>
-    <label>Etiqueta de Risco Presente?</label><div class="seg" data-seg="etPres"><button type="button" class="sim" data-v="Sim">Sim</button><button type="button" class="nao" data-v="Não">Não</button></div>
-    <label>Etiqueta Obrigatória?</label><div class="seg" data-seg="etObr"><button type="button" class="sim" data-v="Sim">Sim</button><button type="button" class="nao" data-v="Não">Não</button></div>
-    <label>Embalagem</label><select id="embalagem"></select>
-    <label>1P ou 3P?</label><div class="seg" data-seg="p1p3"><button type="button" data-v="1P">1P</button><button type="button" data-v="3P">3P</button></div>
-    <label>Conformidade <span class="req">*</span></label><div class="seg" data-seg="conf"><button type="button" class="sim" data-v="Conforme">✓ Conforme</button><button type="button" class="nao" data-v="Não Conforme">✕ Não Conforme</button></div>
-    <div class="nc-block" id="ncblock"><label>Tipo de Não Conformidade</label><select id="tipoNC"></select></div>
-
-    <label>📸 Fotos de evidência</label>
-    <div class="fotos">
-      <div class="foto"><label id="lbl1" for="foto1">📷<br>Foto 1</label><input type="file" id="foto1" accept="image/*" capture="environment"></div>
-      <div class="foto"><label id="lbl2" for="foto2">📷<br>Foto 2</label><input type="file" id="foto2" accept="image/*" capture="environment"></div>
-      <div class="foto"><label id="lbl3" for="foto3">📷<br>Foto 3</label><input type="file" id="foto3" accept="image/*" capture="environment"></div>
+  <div class="card lista">
+    <h2>Registros do turno</h2>
+    <div id="recs"></div>
+    <div class="tools">
+      <button id="btnBackup">💾 Cópia do dia</button>
+      <button id="btnClear" style="color:var(--nc)">🗑️ Limpar lista</button>
     </div>
-    <div class="hint">Ao salvar, o registro e as 3 fotos são baixados na hora para a pasta <b>Download</b> do celular.</div>
   </div>
-</div>
-
-<h2 style="max-width:560px;margin:4px auto 8px;padding:0 16px;font-size:13px;color:var(--muted);text-transform:uppercase;">Registros do turno</h2>
-<div class="recs" id="recs"></div>
-<div class="tools">
-  <button id="btnBackup">💾 Baixar cópia do dia</button>
-  <button id="btnClear" style="color:var(--nc)">🗑️ Limpar lista</button>
-</div>
+</main>
 <div id="toast" class="toast"></div>
-<div class="bar">
-  <button id="btnLimpar" style="background:#232f3e;color:#fff">Limpar</button>
-  <button id="btnSalvar" style="background:#ff9900;color:#232f3e">✓ Salvar registro</button>
-</div>
 
 <script>
 window.addEventListener('unhandledrejection',e=>e.preventDefault());
-window.addEventListener('error',e=>{if(!e.filename||e.filename.indexOf('html5-qrcode')>-1){e.preventDefault();return true;}});
 const COLS=["Data da Auditoria","Hora","Turno","TBR","Sellers","Origem","Nº ONU","Avião","Estiqueta Risco Presente","Et. Obrigatoria","Embalagem","1P ou 3P","Conformidade (Conforme/Não Conforme)","Tipo de Não Conformidade"];
 const OPT={
   turno:["T1 - AM","T1 - PM","T3"],
   sellers:["ASUS MARKETPLACE","CALCADOS LGHT LIGHT","CG COMMERCE","DROGARIA TANJA FARMA","FAST SHOP","Imagem Hitech","LEAL FOODS LTDA","LOJA ARMAZEN JDI","MAUROSPBRGAMES","MAXCOSTORE","MOBCOMSTORE","MOSHE COMMERCE","SABE","SACX","SB13","SBIC","SCAO","SDEM","SDSM","SDVZ - LT IMPORTADOS","SFCR - POUBEL STUDIO","SGBM - Athenas Cosméticos","SKVW","SNRC - DIGITAL NOTE","SVVG","SXMS - KASSIO PERFUMARIA","SZGG","SZSN - CIRÚRGICA CASA SANTA","WB29","WB2C - Kabum","WBDS","WBFI","ZAWA TECH","ZSHOPS"],
   origem:["ECB8","EG08","EJ08","ELP7","ELP8","EMG8","EPL8","ERJ8","ESA8","ESE8","ESP5","ESP8","EVT8"],
   onu:["UN3480","UN3481","UN3090","UN3091","UN1950","LQ"],
-  embalagem:["Caixa Papelão / Cardboard box","Caixa Produto / Product box","Saco Preto / Black bag","Saco Cinza / Gray bag","Caixa com Saco preto / Box with black bag"],
+  embalagem:["Caixa Papelão / Cardboard box","Caixa Produto / Product box","Saco Preto / Black bag","Saco Cinza / Gray bag","Caixa com Saco preto / Box with black bag","Caixa com Saco cinza / Box with gray bag"],
   tipoNC:["Etiqueta de risco ausente","Etiqueta ilegível","SDS vencido","SDS ausente","Classificação incorreta","Embalagem inadequada","Produto não permitido","Rotulagem incorreta","Quantidade acima do limite","Outro"]
 };
-const $=id=>document.getElementById(id);
-const z=n=>String(n).padStart(2,'0');
-function fill(id,arr){$(id).innerHTML='<option value="">— selecione —</option>'+arr.map(v=>`<option>${v}</option>`).join('');}
+const $=id=>document.getElementById(id), z=n=>String(n).padStart(2,'0');
+const mem={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+function fill(id,a){$(id).innerHTML='<option value="">— selecione —</option>'+a.map(v=>`<option>${v}</option>`).join('');}
 fill('f_turno',OPT.turno);fill('onu',OPT.onu);fill('embalagem',OPT.embalagem);fill('tipoNC',OPT.tipoNC);
 $('dl_sellers').innerHTML=OPT.sellers.map(v=>`<option value="${v}">`).join('');
 $('dl_origem').innerHTML=OPT.origem.map(v=>`<option value="${v}">`).join('');
-(function(){const d=new Date();$('f_data').value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;})();
-/* lembra o turno */
-const mem={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(()=>{const d=new Date();$('f_data').value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;})();
 $('f_turno').value=mem.get('cgh7_turno')||'';
-$('f_turno').addEventListener('change',()=>mem.set('cgh7_turno',$('f_turno').value));
-
+$('f_turno').onchange=()=>mem.set('cgh7_turno',$('f_turno').value);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 
-/* ===== Leitor TBR ===== */
-let qr=null;
-function fecharScanner(){$('reader').classList.remove('show');$('scanClose').classList.remove('show');if(qr){qr.stop().then(()=>{qr.clear();qr=null;}).catch(()=>{qr=null;});}}
-function carregarLeitor(){return new Promise((res,rej)=>{
-  if(typeof Html5Qrcode!=='undefined')return res();
-  const sc=document.createElement('script');sc.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
-  sc.onload=()=>res();sc.onerror=()=>rej();document.head.appendChild(sc);});}
-$('btnScan').onclick=async()=>{
-  try{await carregarLeitor();}catch(e){toast('⚠️ Leitor indisponível — digite o TBR');return;}
-  if(typeof Html5Qrcode==='undefined'){toast('⚠️ Leitor indisponível — digite o TBR');return;}
-  $('reader').classList.add('show');$('scanClose').classList.add('show');
-  qr=new Html5Qrcode('reader');
-  qr.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:150}},t=>{$('tbr').value=t.trim();toast('✅ '+t.trim());fecharScanner();},()=>{})
-    .catch(()=>{toast('⚠️ Câmera indisponível — digite');fecharScanner();});
-};
-$('scanClose').onclick=fecharScanner;
-
-/* ===== Fotos (comprimidas) ===== */
-let fotos=[null,null,null];
-function comprimir(file){return new Promise((res,rej)=>{
-  const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{const M=1600;let w=img.width,h=img.height;if(w>M||h>M){const k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
-    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
-    c.toBlob(b=>b?res({blob:b,prev:c.toDataURL('image/jpeg',0.4)}):rej(),'image/jpeg',0.8);};
-  img.onerror=rej;img.src=url;});}
-[1,2,3].forEach(n=>{
-  $('foto'+n).addEventListener('change',async e=>{
-    const f=e.target.files[0];if(!f)return;
-    try{const r=await comprimir(f);fotos[n-1]=r.blob;const l=$('lbl'+n);l.classList.add('filled');l.innerHTML=`<img src="${r.prev}">`;}
-    catch(err){alert('⚠️ Não consegui ler a foto '+n+'. Tire de novo.');}
-  });
-});
-function resetFotos(){fotos=[null,null,null];[1,2,3].forEach(n=>{$('foto'+n).value='';const l=$('lbl'+n);l.classList.remove('filled');l.innerHTML='📷<br>Foto '+n;});}
-
-/* ===== Botões Sim/Não ===== */
 const seg={};
 document.querySelectorAll('[data-seg]').forEach(w=>{const k=w.dataset.seg;seg[k]=null;
-  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{w.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');seg[k]=b.dataset.v;
-    if(k==='conf')$('ncblock').classList.toggle('show',b.dataset.v==='Não Conforme');});});
+  w.querySelectorAll('button').forEach(b=>{b.type='button';b.onclick=()=>{w.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');seg[k]=b.dataset.v;
+    if(k==='conf')$('ncwrap').classList.toggle('show',b.dataset.v==='Não Conforme');};});});
 
-/* ===== Lista do turno (só texto, leve) ===== */
+/* ===== Avanço automático entre campos ===== */
+const ORDEM=['tbr','onu','sellers','origem','embalagem','aviao','etPres','etObr','p1p3','conf'];
+function focar(k){
+  if(k==='fim'){$('btnSalvar').focus();return;}
+  const el=$(k); if(el){el.focus();return;}
+  const b=document.querySelector(`[data-seg="${k}"] button`); if(b)b.focus();
+}
+function proximo(k){
+  if(k==='conf'){ if(seg.conf==='Não Conforme'){$('tipoNC').focus();} else focar('fim'); return; }
+  const i=ORDEM.indexOf(k); focar(i>-1&&i<ORDEM.length-1?ORDEM[i+1]:'fim');
+}
+/* TBR: avança sozinho quando o código fica completo (bipe ou digitação) */
+let tTbr=null;
+$('tbr').addEventListener('input',()=>{
+  clearTimeout(tTbr);
+  const v=$('tbr').value.trim().toUpperCase();
+  if(/^TBR\d{9,}$/.test(v)) tTbr=setTimeout(()=>proximo('tbr'),350);
+});
+$('tbr').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.ctrlKey){e.preventDefault();proximo('tbr');}});
+/* listas: avança ao escolher */
+['onu','embalagem'].forEach(id=>$(id).addEventListener('change',()=>{if($(id).value)proximo(id);}));
+$('tipoNC').addEventListener('change',()=>{if($('tipoNC').value)focar('fim');});
+/* Seller e Origem: avança quando o texto bate com uma opção da lista */
+[['sellers',OPT.sellers],['origem',OPT.origem]].forEach(([id,lista])=>{
+  $(id).addEventListener('input',()=>{
+    const v=$(id).value.trim().toUpperCase();
+    if(lista.some(o=>o.toUpperCase()===v)) setTimeout(()=>proximo(id),150);
+  });
+});
+/* botões Sim/Não: avança ao clicar */
+document.querySelectorAll('[data-seg]').forEach(w=>{
+  const k=w.dataset.seg;
+  w.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>proximo(k),50)));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();salvar();}});
+
 const LS='auditoria_cgh7_dados';
 let recs=[];try{recs=JSON.parse(mem.get(LS))||[]}catch(e){}
 function render(){
-  $('count').textContent=recs.length;
+  $('count').textContent=recs.length+(recs.length===1?' registro':' registros');
   $('recs').innerHTML=recs.length?recs.slice().reverse().map(r=>{const nc=r[COLS[12]]==='Não Conforme';
-    return `<div class="rec ${nc?'nc':''}"><b>${r.TBR}</b> <span style="color:var(--muted);font-size:11px">${r.Hora} · 📸 ${r._nf}</span><br>
-    <span style="color:var(--muted)">${r.Sellers||''} · ${r.Origem||''} · ${r['Nº ONU']||''}</span><br><span class="tag">${nc?'NÃO CONFORME':'CONFORME'}</span></div>`;}).join('')
+    return `<div class="rec ${nc?'nc':''}"><b>${r.TBR}</b> <span style="color:var(--mut)">${r.Hora}</span><br>
+    ${r.Sellers||'—'} · ${r.Origem||'—'} · ${r['Nº ONU']||'—'}<br>
+    <b style="color:${nc?'var(--nc)':'var(--ok)'}">${nc?'NÃO CONFORME':'CONFORME'}</b>${nc&&r[COLS[13]]?' · '+r[COLS[13]]:''}</div>`;}).join('')
     :'<div class="empty">Nenhum registro neste turno.</div>';
 }
 render();
 
-/* ===== Download de arquivo ===== */
-function baixar(blob,nome){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000);}
-const espera=ms=>new Promise(r=>setTimeout(r,ms));
-const limpaTxt=v=>(v??'').toString().replace(/[;\r\n"]/g,' ').trim();
-function csv(lista){return '\uFEFF'+COLS.join(';')+'\n'+lista.map(r=>COLS.map(c=>limpaTxt(r[c])).join(';')).join('\n');}
+function baixar(txt,nome){const u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000);}
+const limpa=v=>(v??'').toString().replace(/[;\r\n"]/g,' ').trim();
+const csv=l=>'\uFEFF'+COLS.join(';')+'\n'+l.map(r=>COLS.map(c=>limpa(r[c])).join(';')).join('\n');
 const slug=s=>(s||'').toString().trim().replace(/[\\/:*?"<>|_\s]/g,'-');
 
-/* ===== Salvar ===== */
-let salvando=false;
-async function salvar(){
-  if(salvando)return;
+function salvar(){
   const tbr=$('tbr').value.trim().toUpperCase();
-  if(!tbr){toast('⚠️ Informe o TBR');return;}
-  if(!$('f_turno').value){toast('⚠️ Escolha o Turno');return;}
+  if(!tbr){toast('⚠️ Informe o TBR');$('tbr').focus();return;}
+  if(!$('f_turno').value){toast('⚠️ Escolha o Turno no topo');return;}
   if(!seg.conf){toast('⚠️ Marque a Conformidade');return;}
-  const nf=fotos.filter(Boolean).length;
-  if(nf<3&&!confirm(`Só ${nf} foto(s). Salvar mesmo assim?`))return;
-  salvando=true;
+  if(recs.some(r=>r.TBR===tbr)&&!confirm(tbr+' já foi registrado neste turno. Salvar de novo?'))return;
   const iso=$('f_data').value,[a,m,d]=iso.split('-'),h=new Date();
   const rec={'Data da Auditoria':`${d}/${m}/${a}`,'Hora':`${z(h.getHours())}:${z(h.getMinutes())}`,'Turno':$('f_turno').value,'TBR':tbr,
     'Sellers':$('sellers').value.trim(),'Origem':$('origem').value.trim().toUpperCase(),'Nº ONU':$('onu').value,'Avião':seg.aviao||'',
     'Estiqueta Risco Presente':seg.etPres||'','Et. Obrigatoria':seg.etObr||'','Embalagem':$('embalagem').value,'1P ou 3P':seg.p1p3||'',
-    'Conformidade (Conforme/Não Conforme)':seg.conf,'Tipo de Não Conformidade':seg.conf==='Não Conforme'?$('tipoNC').value:'',_nf:nf};
-  const carimbo=`${z(h.getHours())}${z(h.getMinutes())}${z(h.getSeconds())}`;
-  const base=`${iso}_${slug(tbr)}`;
-  try{
-    baixar(new Blob([csv([rec])],{type:'text/csv;charset=utf-8'}),`registro_${base}_${carimbo}.csv`);
-    for(let i=0;i<3;i++){if(fotos[i]){await espera(600);baixar(fotos[i],`${base}_foto${i+1}.jpg`);}}
-  }catch(e){salvando=false;alert('⚠️ Falha ao baixar os arquivos. Tente salvar de novo.');return;}
-  recs.push(rec);
-  mem.set(LS,JSON.stringify(recs));
-  render();limpar();salvando=false;
-  toast(`✅ ${tbr} salvo · 1 registro + ${nf} foto(s) em Download`);
-  window.scrollTo({top:0,behavior:'smooth'});
+    'Conformidade (Conforme/Não Conforme)':seg.conf,'Tipo de Não Conformidade':seg.conf==='Não Conforme'?$('tipoNC').value:''};
+  try{baixar(csv([rec]),`registro_${iso}_${slug(tbr)}_${z(h.getHours())}${z(h.getMinutes())}${z(h.getSeconds())}.csv`);}
+  catch(e){alert('⚠️ Não foi possível baixar o registro. Tente de novo.');return;}
+  recs.push(rec);mem.set(LS,JSON.stringify(recs));render();limpar();
+  toast('✅ '+tbr+' salvo em Downloads');
 }
 function limpar(){
   ['tbr','sellers','origem'].forEach(id=>$(id).value='');
   ['onu','embalagem','tipoNC'].forEach(id=>$(id).selectedIndex=0);
   document.querySelectorAll('[data-seg] button').forEach(b=>b.classList.remove('on'));Object.keys(seg).forEach(k=>seg[k]=null);
-  $('ncblock').classList.remove('show');resetFotos();
+  $('ncwrap').classList.remove('show');$('tbr').focus();
 }
-$('btnSalvar').onclick=()=>salvar().catch(e=>{salvando=false;alert('⚠️ Erro ao salvar: '+e);});
+$('btnSalvar').onclick=salvar;
 $('btnLimpar').onclick=limpar;
 $('btnBackup').onclick=()=>{if(!recs.length){toast('Nada para baixar');return;}const d=new Date();
-  baixar(new Blob([csv(recs)],{type:'text/csv;charset=utf-8'}),`copia_dia_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.csv`);toast('💾 Cópia baixada');};
-$('btnClear').onclick=()=>{if(recs.length&&confirm('Limpar a lista do app? Os arquivos já baixados continuam na pasta Download.')){recs=[];mem.set(LS,'[]');render();}};
+  baixar(csv(recs),`copia_dia_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.csv`);toast('💾 Cópia baixada');};
+$('btnClear').onclick=()=>{if(recs.length&&confirm('Limpar a lista? Os arquivos já baixados continuam em Downloads.')){recs=[];mem.set(LS,'[]');render();}};
 </script>
 </body>
 </html>
